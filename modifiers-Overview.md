@@ -198,4 +198,4 @@ For narrative events and one-time effects, use `permanent="true"`:
 - [Effect Types](modifiers-Effect-Types)
 - [Collection Types](modifiers-Collection-Types)
 - [Requirement Types](modifiers-Requirement-Types)
-- [GameEffects XML](GameEffects-XML.md)
+- [XML Reference](XML-Reference) - Complete XML schema documentation

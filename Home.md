@@ -38,7 +38,9 @@ Step-by-step guides for common modding tasks:
 |----------|-------------|
 | [Adding Policies](tutorials-Adding-Policies) | Create new traditions with modifiers |
 | [Creating a Unit](tutorials-Creating-a-Unit) | Add custom units with combat abilities |
+| [Creating a Building](tutorials-Creating-a-Building) | Add buildings, wonders, and unique buildings |
 | [Creating a Civilization](tutorials-Creating-a-Civilization) | Build complete civs with leaders and abilities |
+| [Creating a Narrative Event](tutorials-Creating-a-Narrative-Event) | Create pop-up events with choices and rewards |
 | [Creating a Map Generator](tutorials-Creating-a-Map-Generator) | Write JavaScript map scripts |
 | [Creating UI Extensions](tutorials-Creating-UI-Extensions) | Add custom panels and hotkeys |
 

@@ -6,6 +6,8 @@
 ## Getting Started
 - [Setting Up](Getting-Started)
 - [modinfo Files](Modinfo-Files)
+- [XML Reference](XML-Reference)
+- [Troubleshooting FAQ](Troubleshooting-FAQ)
 
 ## Civilization Creation
 - [Civilizations](database-Civilizations)
@@ -68,7 +70,9 @@
 ## Tutorials
 - [Adding Policies](tutorials-Adding-Policies)
 - [Creating a Unit](tutorials-Creating-a-Unit)
+- [Creating a Building](tutorials-Creating-a-Building)
 - [Creating a Civilization](tutorials-Creating-a-Civilization)
+- [Creating a Narrative Event](tutorials-Creating-a-Narrative-Event)
 - [Creating a Map Generator](tutorials-Creating-a-Map-Generator)
 - [Creating UI Extensions](tutorials-Creating-UI-Extensions)
 

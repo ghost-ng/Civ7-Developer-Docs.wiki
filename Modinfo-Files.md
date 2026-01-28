@@ -354,5 +354,5 @@ Remap visuals to different assets:
 ## See Also
 
 - [Getting Started](Getting-Started)
-- [Database Modding](Database-Modding.md)
+- [XML Reference](XML-Reference) - Complete XML schema reference
 - [Adding Policies Tutorial](tutorials-Adding-Policies)

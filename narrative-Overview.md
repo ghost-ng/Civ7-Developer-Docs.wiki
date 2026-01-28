@@ -272,8 +272,7 @@ Text format: `{1}` for first replacement, `{2}` for second, etc.
 
 ## See Also
 
-- [NarrativeStories Reference](NarrativeStories.md)
-- [Narrative Requirements](Requirements.md)
-- [Narrative Rewards](Rewards.md)
-- [Discoveries](Discoveries.md)
-- [Modifier System](modifiers-Overview)
+- [XML Reference](XML-Reference) - Complete NarrativeStories schema
+- [Modifier System](modifiers-Overview) - How rewards work
+- [Requirement Types](modifiers-Requirement-Types) - Available requirements
+- [Effect Types](modifiers-Effect-Types) - Available effects for rewards

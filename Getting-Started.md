@@ -103,8 +103,9 @@ Create `my-first-mod.modinfo` in your mod folder:
 ### Step 3: Add Content
 
 See the following guides for adding specific content:
-- [Database Modding](Database-Modding.md) - Add units, buildings, civilizations
-- [Modifier System](Modifier-System.md) - Add game effects
+- [Creating a Unit](tutorials-Creating-a-Unit) - Add custom units with abilities
+- [Creating a Civilization](tutorials-Creating-a-Civilization) - Add civs with leaders
+- [Modifier System](modifiers-Overview) - Add game effects
 - [modinfo Files](Modinfo-Files) - Configure your mod
 
 ## Key Differences from Civ VI
@@ -126,6 +127,6 @@ See the following guides for adding specific content:
 
 ## Next Steps
 
-- [Database Modding](Database-Modding.md)
-- [The Modifier System](Modifier-System.md)
-- [modinfo Files](Modinfo-Files)
+- [modinfo Files](Modinfo-Files) - Complete modinfo reference
+- [The Modifier System](modifiers-Overview) - How game effects work
+- [XML Reference](XML-Reference) - All XML elements documented
