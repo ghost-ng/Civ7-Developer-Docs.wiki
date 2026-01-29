@@ -835,7 +835,7 @@ Add `Inverse="true"` to negate any requirement.
 | `REQUIREMENT_PLOT_FEATURE_TYPE_MATCHES` | Feature check | `FeatureType` |
 | `REQUIREMENT_PLOT_DISTRICT_CLASS` | District class | `DistrictClass` (can be comma-separated) |
 | `REQUIREMENT_PLOT_HAS_CONSTRUCTIBLE` | Has building/improvement | `ConstructibleType` |
-| `REQUIREMENT_PLOT_ADJACENT_CONSTRUCTIBLE_TAG` | Adjacent to tagged building | `Tag` |
+| `REQUIREMENT_PLOT_ADJACENT_CONSTRUCTIBLE_TYPE_MATCHES` | Adjacent to constructible type | `ConstructibleType` |
 | `REQUIREMENT_PLOT_IS_RIVER` | On river | `Navigable` (optional) |
 | `REQUIREMENT_PLOT_IS_LAKE` | Is lake tile | - |
 | `REQUIREMENT_PLOT_ADJACENT_TO_COAST` | Adjacent to coast | - |
@@ -931,12 +931,10 @@ Add `Inverse="true"` to negate any requirement.
 |-------------|-------------|-----------|
 | `REQUIREMENT_PLAYER_IS_RELIGION_FOUNDER` | Founded religion | - |
 | `REQUIREMENT_PLAYER_FOUNDED_RELIGION_WITH_BELIEF` | Has belief | `BeliefType` |
-| `REQUIREMENT_FOUNDED_NO_RELIGION` | Has NOT founded religion | - |
 
 **Example:**
 ```xml
-<Requirement type="REQUIREMENT_FOUNDED_NO_RELIGION" Inverse="true"/>
-<!-- Checks if player HAS founded a religion -->
+<Requirement type="REQUIREMENT_PLAYER_IS_RELIGION_FOUNDER"/>
 ```
 
 ---
@@ -946,11 +944,7 @@ Add `Inverse="true"` to negate any requirement.
 | Requirement | Description | Arguments |
 |-------------|-------------|-----------|
 | `REQUIREMENT_GAME_AGE_TYPE_MATCH` | Current age | `AgeType` |
-| `REQUIREMENT_GAME_TURN_MAX_REACHED` | Max turns reached | - |
 | `REQUIREMENT_PLAYER_DARK_AGE` | In dark age | - |
-| `REQUIREMENT_PLAYER_DEFAULT_DEFEAT` | Default defeat | - |
-| `REQUIREMENT_TEAM_DOMINATION_VICTORY` | Domination victory | - |
-| `REQUIREMENT_TEAM_LEGACY_VICTORY` | Legacy victory | - |
 
 **Age Types:** `AGE_ANTIQUITY`, `AGE_EXPLORATION`, `AGE_MODERN`
 

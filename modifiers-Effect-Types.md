@@ -288,4 +288,4 @@ To discover all available effects:
 
 - [Collection Types](modifiers-Collection-Types)
 - [Requirement Types](modifiers-Requirement-Types)
-- [Modifier System Overview](diplomacy-Overview)
+- [Modifier System Overview](modifiers-Overview)

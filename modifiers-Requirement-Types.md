@@ -172,17 +172,17 @@ Checks if plot has a specific constructible (building/improvement).
 </Requirement>
 ```
 
-### REQUIREMENT_PLOT_ADJACENT_CONSTRUCTIBLE_TAG
+### REQUIREMENT_PLOT_ADJACENT_CONSTRUCTIBLE_TYPE_MATCHES
 
-Checks if plot is adjacent to constructible with specific tag.
+Checks if plot is adjacent to a constructible of a specific type.
 
 | Argument | Type | Description |
 |----------|------|-------------|
-| `Tag` | TEXT | Constructible tag |
+| `ConstructibleType` | TEXT | Constructible type |
 
 ```xml
-<Requirement type="REQUIREMENT_PLOT_ADJACENT_CONSTRUCTIBLE_TAG">
-    <Argument name="Tag">SCIENCE</Argument>
+<Requirement type="REQUIREMENT_PLOT_ADJACENT_CONSTRUCTIBLE_TYPE_MATCHES">
+    <Argument name="ConstructibleType">BUILDING_LIBRARY</Argument>
 </Requirement>
 ```
 
@@ -564,15 +564,6 @@ Checks if player's religion has a specific belief.
 |----------|------|-------------|
 | `BeliefType` | TEXT | Belief type |
 
-### REQUIREMENT_FOUNDED_NO_RELIGION
-
-Checks if player has NOT founded a religion.
-
-```xml
-<!-- Inverse to check if player HAS founded a religion -->
-<Requirement type="REQUIREMENT_FOUNDED_NO_RELIGION" Inverse="true"/>
-```
-
 ---
 
 ## Game State Requirements
@@ -594,25 +585,9 @@ Checks current game age.
 </Requirement>
 ```
 
-### REQUIREMENT_GAME_TURN_MAX_REACHED
-
-Checks if max turn limit reached (for time victory).
-
 ### REQUIREMENT_PLAYER_DARK_AGE
 
 Checks if player is in a dark age.
-
-### REQUIREMENT_PLAYER_DEFAULT_DEFEAT
-
-Checks default defeat conditions.
-
-### REQUIREMENT_TEAM_DOMINATION_VICTORY
-
-Checks domination victory conditions.
-
-### REQUIREMENT_TEAM_LEGACY_VICTORY
-
-Checks legacy victory conditions.
 
 ---
 

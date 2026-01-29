@@ -1,4 +1,4 @@
-﻿# Collection Types Reference
+# Collection Types Reference
 
 Collections determine which subjects a modifier affects. The modifier system gathers subjects through collections and then applies effects to matching subjects.
 
@@ -9,9 +9,11 @@ Collections determine which subjects a modifier affects. The modifier system gat
 3. Subject requirements filter subjects
 4. Effect applies to remaining subjects
 
-## Available Collection Types
+---
 
-### Player Collections
+## All Collection Types
+
+### Owner Collections
 
 #### COLLECTION_OWNER
 
@@ -24,6 +26,26 @@ The owner of the modifier itself. Use for effects that apply to the modifier's o
 </Modifier>
 ```
 
+---
+
+### Player Collections
+
+#### COLLECTION_ALL_PLAYERS
+
+All players in the game.
+
+#### COLLECTION_MAJOR_PLAYERS
+
+All major civilization players.
+
+#### COLLECTION_INDEPENDENT_PLAYERS
+
+All independent (city-state/tribe) players.
+
+---
+
+### City Collections
+
 #### COLLECTION_PLAYER_CITIES
 
 All cities belonging to the player.
@@ -32,6 +54,25 @@ All cities belonging to the player.
 <Modifier id="EXAMPLE" collection="COLLECTION_PLAYER_CITIES" effect="EFFECT_CITY_ADJUST_YIELD">
     <Argument name="YieldType">YIELD_FOOD</Argument>
     <Argument name="Amount">2</Argument>
+</Modifier>
+```
+
+#### COLLECTION_ALL_CITIES
+
+All cities in the game (all players).
+
+#### COLLECTION_ALL_CAPITAL_CITIES
+
+All capital cities in the game.
+
+#### COLLECTION_PLAYER_CAPITAL_CITY
+
+The player's capital city only.
+
+```xml
+<Modifier id="EXAMPLE" collection="COLLECTION_PLAYER_CAPITAL_CITY" effect="EFFECT_CITY_ADJUST_YIELD">
+    <Argument name="YieldType">YIELD_PRODUCTION</Argument>
+    <Argument name="Amount">5</Argument>
 </Modifier>
 ```
 
@@ -44,6 +85,44 @@ The city that owns the modifier (for building/improvement modifiers).
     <Argument name="UnitType">UNIT_WARRIOR</Argument>
 </Modifier>
 ```
+
+#### COLLECTION_OWNER_CITY_NEAREST_STORY
+
+The owner's city nearest to a narrative story location.
+
+#### COLLECTION_CITIES_FOLLOWING_OWNER_RELIGION
+
+Cities that follow the owner's religion.
+
+#### COLLECTION_PLAYER_INFECTED_CITIES
+
+Player's cities affected by plague/infection.
+
+#### COLLECTION_ANY_CITY_AT_STORY
+
+Any city at the narrative story location.
+
+---
+
+### District Collections
+
+#### COLLECTION_ALL_DISTRICTS
+
+All districts in the game.
+
+#### COLLECTION_PLAYER_DISTRICTS
+
+All districts belonging to the player.
+
+#### COLLECTION_CITY_DISTRICTS
+
+Districts in a specific city.
+
+#### COLLECTION_PLAYER_CAPITAL_CITY_DISTRICTS
+
+Districts in the player's capital city.
+
+---
 
 ### Unit Collections
 
@@ -62,6 +141,26 @@ All units belonging to the player.
 </Modifier>
 ```
 
+#### COLLECTION_ALL_UNITS
+
+All units in the game.
+
+#### COLLECTION_CITY_TRAINED_UNITS
+
+Units trained in a specific city.
+
+#### COLLECTION_COMMANDER_PACKED_UNITS
+
+Units currently attached to a commander.
+
+#### COLLECTION_OWNER_UNIT_NEAREST_STORY
+
+Owner's unit nearest to narrative story location.
+
+---
+
+### Combat Collections
+
 #### COLLECTION_PLAYER_COMBAT
 
 Player's combat units during combat resolution.
@@ -72,7 +171,22 @@ Player's combat units during combat resolution.
 </Modifier>
 ```
 
-### Plot Collections
+#### COLLECTION_UNIT_COMBAT
+
+The specific unit in combat context.
+
+```xml
+<Modifier id="FLANKING_BONUS" collection="COLLECTION_UNIT_COMBAT" effect="EFFECT_ADJUST_UNIT_STRENGTH_MODIFIER">
+    <OwnerRequirements>
+        <Requirement type="REQUIREMENT_UNIT_FLANKING"/>
+    </OwnerRequirements>
+    <Argument name="Amount">3</Argument>
+</Modifier>
+```
+
+---
+
+### Plot/Yield Collections
 
 #### COLLECTION_PLAYER_PLOT_YIELDS
 
@@ -88,6 +202,70 @@ Plots that provide yields to the player. Used for plot-based yield bonuses.
 </Modifier>
 ```
 
+#### COLLECTION_ALL_PLOT_YIELDS
+
+All plots providing yields (all players).
+
+#### COLLECTION_CITY_PLOT_YIELDS
+
+Plots providing yields to a specific city.
+
+#### COLLECTION_SINGLE_PLOT_YIELDS
+
+A single specific plot's yields.
+
+---
+
+### Constructible Collections
+
+#### COLLECTION_PLAYER_CONSTRUCTIBLES
+
+All constructibles (buildings/improvements) belonging to the player.
+
+---
+
+### Narrative/Story Collections
+
+These collections are used with the Narrative Events system.
+
+#### COLLECTION_NARRATIVE_STORY
+
+The narrative story trigger location.
+
+#### COLLECTION_INDEPENDENT_NEAREST_STORY
+
+Nearest independent player to the story location.
+
+#### COLLECTION_HOMELANDS_INDEPENDENT_NEAREST_STORY
+
+Nearest independent player in homelands to story location.
+
+#### COLLECTION_OWNER_COMMANDER_NEAREST_STORY
+
+Owner's commander nearest to story location.
+
+#### COLLECTION_OWNER_COMMANDER_HIGHEST_LEVEL
+
+Owner's highest level commander.
+
+---
+
+### Unit Location Collections
+
+#### COLLECTION_UNIT_NEAREST_OWNER_CITY
+
+The city nearest to the unit.
+
+#### COLLECTION_UNIT_OCCUPIED_CITY
+
+The city a unit is currently occupying.
+
+#### COLLECTION_UNIT_OCCUPIED_DISTRICT
+
+The district a unit is currently occupying.
+
+---
+
 ## Collection + Effect Combinations
 
 Not all collections work with all effects. Common combinations:
@@ -96,10 +274,15 @@ Not all collections work with all effects. Common combinations:
 |------------|---------------|
 | `COLLECTION_OWNER` | `EFFECT_PLAYER_GRANT_YIELD`, `EFFECT_PLAYER_ADJUST_*`, Scoring effects |
 | `COLLECTION_PLAYER_CITIES` | `EFFECT_CITY_ADJUST_YIELD`, `EFFECT_CITY_GRANT_UNIT`, Production effects |
+| `COLLECTION_PLAYER_CAPITAL_CITY` | `EFFECT_CITY_*` effects for capital-specific bonuses |
 | `COLLECTION_OWNER_CITY` | `EFFECT_CITY_*` effects for building modifiers |
 | `COLLECTION_PLAYER_UNITS` | `EFFECT_UNIT_*`, `EFFECT_ARMY_*` effects |
 | `COLLECTION_PLAYER_COMBAT` | `EFFECT_ADJUST_UNIT_STRENGTH_MODIFIER` |
+| `COLLECTION_UNIT_COMBAT` | `EFFECT_ADJUST_UNIT_STRENGTH_MODIFIER` (combat-specific) |
 | `COLLECTION_PLAYER_PLOT_YIELDS` | `EFFECT_PLOT_ADJUST_YIELD` |
+| `COLLECTION_PLAYER_DISTRICTS` | `EFFECT_DISTRICT_*` effects |
+
+---
 
 ## Using Collections with Requirements
 
@@ -117,6 +300,8 @@ Collections gather all potential subjects, then SubjectRequirements filter them:
 ```
 
 This applies +3 gold only to coastal cities (filtering out inland cities and towns).
+
+---
 
 ## Examples from Game Files
 
@@ -156,6 +341,24 @@ This applies +3 gold only to coastal cities (filtering out inland cities and tow
 </Modifier>
 ```
 
+### Capital-Only Production Bonus
+```xml
+<Modifier id="CAPITAL_PRODUCTION_BONUS" collection="COLLECTION_PLAYER_CAPITAL_CITY" effect="EFFECT_CITY_ADJUST_YIELD">
+    <Argument name="YieldType">YIELD_PRODUCTION</Argument>
+    <Argument name="Amount">4</Argument>
+</Modifier>
+```
+
+### Religious City Bonus
+```xml
+<Modifier id="HOLY_CITY_BONUS" collection="COLLECTION_CITIES_FOLLOWING_OWNER_RELIGION" effect="EFFECT_CITY_ADJUST_YIELD">
+    <Argument name="YieldType">YIELD_FAITH</Argument>
+    <Argument name="Amount">3</Argument>
+</Modifier>
+```
+
+---
+
 ## Database Definition
 
 In traditional database format, collections are defined in `DynamicModifiers`:
@@ -170,8 +373,10 @@ In traditional database format, collections are defined in `DynamicModifiers`:
 </DynamicModifiers>
 ```
 
+---
+
 ## See Also
 
 - [Effect Types](modifiers-Effect-Types)
 - [Requirement Types](modifiers-Requirement-Types)
-- [Modifier System Overview](diplomacy-Overview)
+- [Modifier System Overview](modifiers-Overview)
