@@ -793,18 +793,244 @@ Icon path format: `fs://game/{mod-id}/{path-in-mod}`
 | `EFFECT_TRADE_ROUTE_ADJUST_YIELD` | Modify trade route yields |
 | `EFFECT_CITY_ADJUST_UNIT_TAG_ERA_PRODUCTION` | Production bonus for unit types |
 
-## Common Requirement Types
+## All Requirement Types
 
-| Requirement | Description |
-|-------------|-------------|
-| `REQUIREMENT_CITY_HAS_BUILDING` | City has specific building |
-| `REQUIREMENT_PLOT_TERRAIN_TYPE_MATCHES` | Plot terrain matches |
-| `REQUIREMENT_PLOT_FEATURE_TYPE_MATCHES` | Plot feature matches |
-| `REQUIREMENT_PLAYER_HAS_TECHNOLOGY` | Player has tech |
-| `REQUIREMENT_UNIT_TAG_MATCHES` | Unit has tag |
-| `REQUIREMENT_OPPONENT_UNIT_TAG_MATCHES` | Enemy unit has tag |
-| `REQUIREMENT_PLAYER_CIVILIZATION_TYPE_MATCHES` | Player civ matches |
-| `REQUIREMENT_PLAYER_HAS_AT_LEAST_NUM_GOSSIPS` | Gossip-based (flexible) |
+Requirements check game state conditions. Use in `<Requirement type="...">` elements.
+
+### How Requirements Work
+
+Requirements combine into **RequirementSets**:
+- `REQUIREMENTSET_TEST_ALL` - ALL must pass (AND logic)
+- `REQUIREMENTSET_TEST_ANY` - ANY can pass (OR logic)
+
+Add `Inverse="true"` to negate any requirement.
+
+---
+
+### City Requirements
+
+| Requirement | Description | Arguments |
+|-------------|-------------|-----------|
+| `REQUIREMENT_CITY_HAS_BUILDING` | City has specific building | `BuildingType` |
+| `REQUIREMENT_CITY_HAS_BUILD_QUEUE` | City is full city (not town) | - |
+| `REQUIREMENT_CITY_IS_CITY` | Settlement is city | - |
+| `REQUIREMENT_CITY_FOLLOWS_RELIGION` | City follows religion | `ReligionType` |
+| `REQUIREMENT_CITY_FOUNDED_WITH_X_BIOME_TILES` | Biome tiles at founding | `BiomeType`, `Amount` |
+
+**Example:**
+```xml
+<Requirement type="REQUIREMENT_CITY_HAS_BUILDING">
+    <Argument name="BuildingType">BUILDING_GRANARY</Argument>
+</Requirement>
+```
+
+---
+
+### Plot Requirements
+
+| Requirement | Description | Arguments |
+|-------------|-------------|-----------|
+| `REQUIREMENT_PLOT_TERRAIN_TYPE_MATCHES` | Terrain type check | `TerrainType` |
+| `REQUIREMENT_PLOT_BIOME_TYPE_MATCHES` | Biome type check | `BiomeType` |
+| `REQUIREMENT_PLOT_FEATURE_TYPE_MATCHES` | Feature check | `FeatureType` |
+| `REQUIREMENT_PLOT_DISTRICT_CLASS` | District class | `DistrictClass` (can be comma-separated) |
+| `REQUIREMENT_PLOT_HAS_CONSTRUCTIBLE` | Has building/improvement | `ConstructibleType` |
+| `REQUIREMENT_PLOT_ADJACENT_CONSTRUCTIBLE_TAG` | Adjacent to tagged building | `Tag` |
+| `REQUIREMENT_PLOT_IS_RIVER` | On river | `Navigable` (optional) |
+| `REQUIREMENT_PLOT_IS_LAKE` | Is lake tile | - |
+| `REQUIREMENT_PLOT_ADJACENT_TO_COAST` | Adjacent to coast | - |
+| `REQUIREMENT_PLOT_ADJACENT_TO_LAKE` | Adjacent to lake | - |
+| `REQUIREMENT_PLOT_ADJACENT_TO_RIVER` | Adjacent to river | `Navigable` (optional) |
+| `REQUIREMENT_PLOT_RESOURCE_VISIBLE` | Has visible resource | - |
+| `REQUIREMENT_PLOT_IS_HOMELANDS` | In player homelands | - |
+| `REQUIREMENT_PLOT_ADJACENT_TO_OWNER` | Adjacent to owned territory | - |
+
+**Terrain Types:** `TERRAIN_GRASS`, `TERRAIN_PLAINS`, `TERRAIN_DESERT`, `TERRAIN_TUNDRA`, `TERRAIN_SNOW`, `TERRAIN_COAST`, `TERRAIN_OCEAN`, `TERRAIN_HILL`, `TERRAIN_MOUNTAIN`
+
+**Biome Types:** `BIOME_GRASSLANDS`, `BIOME_PLAINS`, `BIOME_DESERT`, `BIOME_TUNDRA`, `BIOME_TROPICAL`, `BIOME_MARINE`
+
+**Feature Types:** `FEATURE_FOREST`, `FEATURE_JUNGLE`, `FEATURE_MARSH`, `FEATURE_OASIS`, `FEATURE_FLOODPLAINS`, `FEATURE_REEF`, `FEATURE_NAVIGABLE_RIVER`, `FEATURE_MOUNTAIN_PASSABLE`
+
+**District Classes:** `CITYCENTER`, `URBAN`, `RURAL`, `WONDER`
+
+**Example:**
+```xml
+<Requirement type="REQUIREMENT_PLOT_TERRAIN_TYPE_MATCHES">
+    <Argument name="TerrainType">TERRAIN_HILL</Argument>
+</Requirement>
+```
+
+---
+
+### Unit Requirements
+
+| Requirement | Description | Arguments |
+|-------------|-------------|-----------|
+| `REQUIREMENT_UNIT_TAG_MATCHES` | Unit has tag | `Tag` |
+| `REQUIREMENT_OPPONENT_UNIT_TAG_MATCHES` | Enemy unit has tag (combat) | `Tag` |
+| `REQUIREMENT_UNIT_DOMAIN_MATCHES` | Unit domain | `UnitDomain` |
+| `REQUIREMENT_UNIT_TYPE_MATCHES` | Specific unit type | `UnitType` |
+| `REQUIREMENT_UNIT_CLASS_MATCHES` | Unit class | `UnitClass` |
+
+**Unit Tags:** `UNIT_CLASS_COMBAT`, `UNIT_CLASS_NON_COMBAT`, `UNIT_CLASS_MELEE`, `UNIT_CLASS_RANGED`, `UNIT_CLASS_SIEGE`, `UNIT_CLASS_INFANTRY`, `UNIT_CLASS_CAVALRY`, `UNIT_CLASS_MOUNTED`, `UNIT_CLASS_NAVAL`, `UNIT_CLASS_AIRCRAFT`, `UNIT_CLASS_HEAVY`, `UNIT_CLASS_LIGHT`, `UNIT_CLASS_COMMAND`
+
+**Domains:** `DOMAIN_LAND`, `DOMAIN_SEA`, `DOMAIN_AIR`
+
+**Example:**
+```xml
+<Requirement type="REQUIREMENT_UNIT_TAG_MATCHES">
+    <Argument name="Tag">UNIT_CLASS_INFANTRY</Argument>
+</Requirement>
+```
+
+---
+
+### Player Requirements
+
+| Requirement | Description | Arguments |
+|-------------|-------------|-----------|
+| `REQUIREMENT_PLAYER_IS_HUMAN` | Player is human | - |
+| `REQUIREMENT_PLAYER_IS_MAJOR` | Major civilization | - |
+| `REQUIREMENT_PLAYER_IS_MINOR` | City-state/minor civ | - |
+| `REQUIREMENT_PLAYER_IS_ATTACKING` | Is attacker (combat) | - |
+| `REQUIREMENT_PLAYER_CIVILIZATION_TYPE_MATCHES` | Specific civ | `CivilizationType` |
+| `REQUIREMENT_PLAYER_LEADER_TYPE_MATCHES` | Specific leader | `LeaderType` |
+| `REQUIREMENT_PLAYER_HAS_CIVILIZATION_OR_LEADER_TRAIT` | Has trait | `TraitType` |
+| `REQUIREMENT_PLAYER_HAS_COMPLETED_PROGRESSION_TREE_NODE` | Has tech/civic | `ProgressionTreeNodeType`, `MinDepth` |
+| `REQUIREMENT_PLAYER_HAS_UNLOCK` | Has unlock | `UnlockType` |
+| `REQUIREMENT_PLAYER_HAS_AT_LEAST_NUM_BUILDINGS` | Building count | `BuildingType`, `Amount` |
+| `REQUIREMENT_PLAYER_HAS_AT_LEAST_NUM_UNIT_TYPE` | Unit count | `UnitTag`, `Amount` |
+| `REQUIREMENT_PLAYER_HAS_FOUNDED_X_CITIES` | City count | `Amount` |
+| `REQUIREMENT_PLAYER_HAS_AT_LEAST_NUM_CITIES_WITH_CONSTRUCTIBLE` | Cities with building | `ConstructibleType`, `Amount` |
+| `REQUIREMENT_PLAYER_HAS_X_SETTLEMENTS_AT` | Settlements at location | `LocationType`, `Amount` |
+| `REQUIREMENT_PLAYER_HAS_X_SETTLEMENTS_IN_BIOME` | Settlements in biome | `BiomeType`, `Amount` |
+| `REQUIREMENT_PLAYER_HAS_X_WONDERS` | Wonder count | `Amount` |
+| `REQUIREMENT_PLAYER_HAS_X_RESOURCES_IN_ONE_CITY` | Resources in city | `Amount` |
+| `REQUIREMENT_PLAYER_TOTAL_IMPROVED_RESOURCES` | Improved resources | `ResourceType`, `Amount` |
+| `REQUIREMENT_PLAYER_CONQUERED_X_CITIES` | Conquered cities | `Amount`, `IsCapital` (optional) |
+| `REQUIREMENT_PLAYER_RAZED_X_CITIES` | Razed cities | `Amount` |
+| `REQUIREMENT_PLAYER_RECONQUERED_X_CITIES` | Reconquered cities | `Amount` |
+| `REQUIREMENT_PLAYER_TRADES_WITH_X_PLAYERS` | Trade partners | `Amount` |
+| `REQUIREMENT_PLAYER_HAS_X_TRADE_ROUTES_WITH_PLAYER` | Trade routes | `Amount`, `TradeRouteType` |
+| `REQUIREMENT_PLAYER_HAS_X_VICTORY_POINTS` | Victory points | `VictoryPointType`, `Amount` |
+| `REQUIREMENT_PLAYER_ELIGIBLE_CS_BONUS` | Eligible for city-state bonus | - |
+
+**Example:**
+```xml
+<Requirement type="REQUIREMENT_PLAYER_HAS_AT_LEAST_NUM_BUILDINGS">
+    <Argument name="BuildingType">BUILDING_TEMPLE</Argument>
+    <Argument name="Amount">4</Argument>
+</Requirement>
+```
+
+---
+
+### Religion Requirements
+
+| Requirement | Description | Arguments |
+|-------------|-------------|-----------|
+| `REQUIREMENT_PLAYER_IS_RELIGION_FOUNDER` | Founded religion | - |
+| `REQUIREMENT_PLAYER_FOUNDED_RELIGION_WITH_BELIEF` | Has belief | `BeliefType` |
+| `REQUIREMENT_FOUNDED_NO_RELIGION` | Has NOT founded religion | - |
+
+**Example:**
+```xml
+<Requirement type="REQUIREMENT_FOUNDED_NO_RELIGION" Inverse="true"/>
+<!-- Checks if player HAS founded a religion -->
+```
+
+---
+
+### Game State Requirements
+
+| Requirement | Description | Arguments |
+|-------------|-------------|-----------|
+| `REQUIREMENT_GAME_AGE_TYPE_MATCH` | Current age | `AgeType` |
+| `REQUIREMENT_GAME_TURN_MAX_REACHED` | Max turns reached | - |
+| `REQUIREMENT_PLAYER_DARK_AGE` | In dark age | - |
+| `REQUIREMENT_PLAYER_DEFAULT_DEFEAT` | Default defeat | - |
+| `REQUIREMENT_TEAM_DOMINATION_VICTORY` | Domination victory | - |
+| `REQUIREMENT_TEAM_LEGACY_VICTORY` | Legacy victory | - |
+
+**Age Types:** `AGE_ANTIQUITY`, `AGE_EXPLORATION`, `AGE_MODERN`
+
+**Example:**
+```xml
+<Requirement type="REQUIREMENT_GAME_AGE_TYPE_MATCH">
+    <Argument name="AgeType">AGE_ANTIQUITY</Argument>
+</Requirement>
+```
+
+---
+
+### Meta Requirements
+
+| Requirement | Description | Arguments |
+|-------------|-------------|-----------|
+| `REQUIREMENT_REQUIREMENTSET_IS_MET` | Another RequirementSet passes | `RequirementSetId` |
+
+**Example:**
+```xml
+<Requirement type="REQUIREMENT_REQUIREMENTSET_IS_MET">
+    <Argument name="RequirementSetId">REQSET_UNIT_CLASS_INFANTRY</Argument>
+</Requirement>
+```
+
+---
+
+### Gossip Requirement (Flexible)
+
+`REQUIREMENT_PLAYER_HAS_AT_LEAST_NUM_GOSSIPS` is a flexible requirement for Narrative Events. It checks for game events that have occurred.
+
+| Argument | Description |
+|----------|-------------|
+| `GossipTypes` | Comma-separated gossip types |
+| `Amount` | Minimum occurrences |
+| Additional | Gossip-specific parameters |
+
+**Gossip Types:**
+- `GOSSIP_FOUNDED_CITY` - Founded a city
+- `GOSSIP_CONSTRUCTED_BUILDING` - Built a building
+- `GOSSIP_RESEARCHED_TECH` - Completed technology
+- `GOSSIP_DISCOVERED_WONDER` - Built a wonder
+- `GOSSIP_TRAINED_UNIT` - Trained a unit
+- `GOSSIP_WON_BATTLE` - Won combat
+- `GOSSIP_FOUNDED_RELIGION` - Founded religion
+
+**Example:**
+```xml
+<Requirement type="REQUIREMENT_PLAYER_HAS_AT_LEAST_NUM_GOSSIPS">
+    <Argument name="GossipTypes">GOSSIP_FOUNDED_CITY</Argument>
+    <Argument name="Amount">3</Argument>
+</Requirement>
+```
+
+**With specific building:**
+```xml
+<Requirement type="REQUIREMENT_PLAYER_HAS_AT_LEAST_NUM_GOSSIPS">
+    <Argument name="GossipTypes">GOSSIP_CONSTRUCTED_BUILDING</Argument>
+    <Argument name="ConstructibleType">BUILDING_MARKET</Argument>
+</Requirement>
+```
+
+---
+
+### Common Predefined RequirementSets
+
+| RequirementSetId | Description |
+|------------------|-------------|
+| `Met` | Always passes (for LINKED events) |
+| `REQSET_URBAN_PLOTS` | Urban or city center plots |
+| `REQSET_RURAL_PLOTS` | Rural plots |
+| `REQSET_ONLY_CITIES` | Full cities only |
+| `REQSET_ONLY_TOWNS` | Towns only |
+| `REQSET_BIOME_TUNDRA` | Tundra biome |
+| `REQSET_BIOME_DESERT` | Desert biome |
+| `REQSET_UNIT_CLASS_INFANTRY` | Infantry units |
+| `REQSET_UNIT_CLASS_MOUNTED` | Mounted units |
+| `REQSET_UNIT_CLASS_NAVAL` | Naval units |
+| `REQSET_PLAYER_IS_AI` | AI players |
+| `REQSET_PLAYER_IS_MAJOR` | Major civilizations |
 
 ---
 
