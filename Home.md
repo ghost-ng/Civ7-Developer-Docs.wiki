@@ -37,6 +37,8 @@ Step-by-step guides for common modding tasks:
 | Tutorial | Description |
 |----------|-------------|
 | [Adding Policies](tutorials-Adding-Policies) | Create new traditions with modifiers |
+| [Creating a Technology](tutorials-Creating-a-Technology) | Add technologies to the tech tree |
+| [Creating a Civic](tutorials-Creating-a-Civic) | Add civics to the culture tree |
 | [Creating a Unit](tutorials-Creating-a-Unit) | Add custom units with combat abilities |
 | [Creating a Building](tutorials-Creating-a-Building) | Add buildings, wonders, and unique buildings |
 | [Creating a Civilization](tutorials-Creating-a-Civilization) | Build complete civs with leaders and abilities |

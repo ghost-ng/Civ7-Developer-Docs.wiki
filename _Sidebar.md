@@ -69,6 +69,8 @@
 
 ## Tutorials
 - [Adding Policies](tutorials-Adding-Policies)
+- [Creating a Technology](tutorials-Creating-a-Technology)
+- [Creating a Civic](tutorials-Creating-a-Civic)
 - [Creating a Unit](tutorials-Creating-a-Unit)
 - [Creating a Building](tutorials-Creating-a-Building)
 - [Creating a Civilization](tutorials-Creating-a-Civilization)
